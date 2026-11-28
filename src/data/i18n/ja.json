@@ -57,7 +57,10 @@
     "speed": "×{n}",
     "plus": "＋5",
     "minus": "−5",
-    "pop": "{sign}{amount}"
+    "pop": "{sign}{amount}",
+    "count": "{n}人",
+    "unitOku": "億",
+    "unitCho": "兆"
   },
   "news": {
     "recession": "速報：世界的な不況。原因を聞かれたオオキナ合衆国の大統領、演説を始めて現在も話している",

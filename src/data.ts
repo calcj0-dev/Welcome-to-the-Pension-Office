@@ -98,6 +98,11 @@ if (problems.length) throw new Error(`data check failed:\n${problems.join('\n')}
 
 export const SCENARIO_IDS = scenarioData.scenarios.map((s) => s.id);
 
+/** 時代をランダムに選ぶ。4つとも同じ確率（オーナー 2026-11-28） */
+export function pickScenario(rand: () => number = Math.random): string {
+  return SCENARIO_IDS[Math.floor(rand() * SCENARIO_IDS.length)] ?? SCENARIO_IDS[0]!;
+}
+
 /** ゲームの決まり（config から） */
 export const gameRules: GameRules = {
   staffTotal: config.staff.total,

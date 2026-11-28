@@ -201,3 +201,19 @@ describe('金額の表示', () => {
     expect(fundText(245.3e12, config.fund.unitLabel)).toBe('245.3兆円');
   });
 });
+
+describe('ポンポンと時代の選び方', () => {
+  it('+1,200億・−800億・+1.2兆', async () => {
+    const { popText } = await import('../src/core/format');
+    const u = { oku: '億', cho: '兆' };
+    expect(popText(1200e8, u)).toEqual({ sign: '+', amount: '1,200億' });
+    expect(popText(-800e8, u)).toEqual({ sign: '−', amount: '800億' });
+    expect(popText(1.23e12, u)).toEqual({ sign: '+', amount: '1.2兆' });
+  });
+
+  it('4つの時代を同じ確率で選ぶ', async () => {
+    const { pickScenario, SCENARIO_IDS } = await import('../src/data');
+    expect(SCENARIO_IDS).toHaveLength(4);
+    expect([0, 0.25, 0.5, 0.75, 0.999].map((r) => pickScenario(() => r))).toEqual([...SCENARIO_IDS, SCENARIO_IDS[3]]);
+  });
+});
