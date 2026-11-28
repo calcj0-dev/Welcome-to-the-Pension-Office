@@ -31,3 +31,38 @@ export function vsGhost(fund: number, ghost: number, fundStart: number, drawShar
   return { outcome: diff < fundStart * drawShare ? 'draw' : d > 0 ? 'win' : 'lose', diff };
 }
 
+/**
+ * 平均の人数（小数）を、合計がちょうど total 人の整数にする（大きい端数から1人ずつ足す）。
+ * 1つずつ四捨五入すると合計が19人や21人になるため（結果画面・結果画像の人型）
+ */
+export function roundAlloc<K extends string>(avg: Record<K, number>, total: number, order: readonly K[]): Record<K, number> {
+  const out = Object.fromEntries(order.map((k) => [k, Math.floor(avg[k])])) as Record<K, number>;
+  let left = total - order.reduce((s, k) => s + out[k], 0);
+  const byRemainder = [...order].sort((a, b) => avg[b] - Math.floor(avg[b]) - (avg[a] - Math.floor(avg[a])));
+  for (const k of byRemainder) {
+    if (left <= 0) break;
+    out[k]++;
+    left--;
+  }
+  return out;
+}
+
+/** X の文字数の数え方：URL は23、下の範囲の文字は1、それ以外（日本語など）は2。上限280（前作と同じ） */
+export const X_LIMIT = 280;
+const X_URL_WEIGHT = 23;
+const LIGHT_RANGES: [number, number][] = [
+  [0, 4351],
+  [8192, 8205],
+  [8208, 8223],
+  [8242, 8247],
+];
+
+export function xLength(text: string, withUrl = true): number {
+  let n = 0;
+  for (const ch of text) {
+    const code = ch.codePointAt(0) ?? 0;
+    n += LIGHT_RANGES.some(([a, b]) => code >= a && code <= b) ? 1 : 2;
+  }
+  // 本文と URL の間の空白1つ＋URL
+  return withUrl ? n + 1 + X_URL_WEIGHT : n;
+}

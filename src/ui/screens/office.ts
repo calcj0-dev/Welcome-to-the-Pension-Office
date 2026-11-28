@@ -84,7 +84,7 @@ export const officeScreen: ScreenFactory = (app) => {
   });
 
   // ---- 最初の配置では下に「運用開始」の帯。運用中は上の金額の下に折れ線（オーナー 2026-11-28） ----
-  const chart = createChart(game.market.months, { self: '#1a1f2b', ghost: '#8a93a3', grid: '#e3e7ed' });
+  const chart = createChart(game.market.months);
   const leftText = h('span', { className: 'setup-left' });
   const startBox = h('div', { className: 'setup-start' }, [leftText, button(t('setup.start'), () => begin(), 'btn btn-primary btn-begin')]);
   const strip = h('div', { className: 'strip' }, [startBox]);

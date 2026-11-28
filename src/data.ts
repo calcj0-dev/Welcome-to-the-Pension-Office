@@ -29,7 +29,7 @@ export type Config = {
   sounds: Record<string, string | null>;
   hashtag: string;
   storageKey: string;
-  links: { portal: string; tameru: string; follow: string; vercelPrivacy: string };
+  links: { portal: string; tameru: string; follow: string; vercelPrivacy: string; xIntent: string };
   /** ニュースへの職員の反応（見た目だけ。オーナー 2026-11-28） */
   reactions: Record<string, { teams: Team[]; kind: Reaction; months: number }>;
   /** 年金の額で事務所が育つ（見た目だけ） */
@@ -150,3 +150,10 @@ export function marketFor(id: string, seed: number = Date.now()): Market {
 }
 
 export const teamColor = (team: Team): string => config.teams.find((t) => t.id === team)?.color ?? '#999999';
+
+/** 作品のURL（設計書 5.1）。VITE_SITE_URL がなければ今開いているページ */
+export function siteUrl(): string {
+  const v = (import.meta.env.VITE_SITE_URL as string | undefined)?.trim();
+  if (v) return v;
+  return typeof location === 'undefined' ? '' : location.origin + location.pathname;
+}
