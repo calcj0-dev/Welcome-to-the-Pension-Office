@@ -1,7 +1,8 @@
 // M4 遊び方・プライバシー（設計書 2）。<dialog> で重ねて出す
 
+import { config } from '../data';
 import { t } from '../i18n';
-import { button, h } from './dom';
+import { button, externalLink, h } from './dom';
 
 export function openModal(heading: string, body: (Node | string)[]): void {
   const dialog = h('dialog', { className: 'modal' }, [
@@ -23,5 +24,8 @@ export function openHow(): void {
 }
 
 export function openPrivacy(): void {
-  openModal(t('privacy.title'), [h('p', { text: t('privacy.body') })]);
+  openModal(t('privacy.title'), [
+    ...(['privacy.p1', 'privacy.p2', 'privacy.p3'] as const).map((k) => h('p', { text: t(k) })),
+    h('p', {}, [externalLink(t('privacy.vercelPolicy'), config.links.vercelPrivacy)]),
+  ]);
 }

@@ -30,7 +30,7 @@ export type Config = {
   sounds: Record<string, string | null>;
   hashtag: string;
   storageKey: string;
-  links: { portal: string; tameru: string; follow: string };
+  links: { portal: string; tameru: string; follow: string; vercelPrivacy: string };
 };
 
 const MONTHS = 240;

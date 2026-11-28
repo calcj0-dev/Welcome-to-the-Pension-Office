@@ -80,6 +80,7 @@ export const resultScreen: ScreenFactory = (app) => {
     button(t('result.retry'), () => app.go('office'), 'btn btn-primary btn-wide'),
     h('section', { className: 'result-apps' }, [
       h('p', { className: 'result-closing', text: t('result.closing') }),
+      h('p', { className: 'result-tameru-body', text: t('result.tameruBody') }),
       h('a', { className: 'btn btn-wide btn-tameru', text: t('result.tameru'), attrs: { href: config.links.tameru, target: '_blank', rel: 'noopener' } }),
       h('p', {}, [externalLink(t('result.portal'), config.links.portal)]),
       h('p', {}, [externalLink(t('result.follow'), config.links.follow)]),
