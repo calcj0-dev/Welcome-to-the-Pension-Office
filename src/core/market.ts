@@ -51,7 +51,7 @@ export function generate(spec: Spec, seed: number | string): Market {
   return { months, returns, news };
 }
 
-/** その月の年金の増減率（%）＝Σ（チームの人数÷100 × チームの値動き） */
-export function monthReturn(alloc: Alloc, returns: Returns, m: number): number {
-  return TEAMS.reduce((s, t) => s + (alloc[t] / 100) * (returns[t][m] ?? 0), 0);
+/** その月の年金の増減率（%）＝Σ（チームの人数÷全員の人数 × チームの値動き） */
+export function monthReturn(alloc: Alloc, returns: Returns, m: number, staffTotal: number): number {
+  return TEAMS.reduce((s, t) => s + (alloc[t] / staffTotal) * (returns[t][m] ?? 0), 0);
 }

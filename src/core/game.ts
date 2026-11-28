@@ -48,7 +48,7 @@ export class Game {
   alloc: Alloc;
   fund: number;
   ghost: number;
-  /** 異動の回数：5人を動かした回数。1か月の間に押した分は差し引きで数える。最初の配置は数えない（オーナー 2026-11-28 案A） */
+  /** 異動の回数：1人を動かした回数。1か月の間に押した分は差し引きで数える。最初の配置は数えない（オーナー 2026-11-28 案A） */
   moves = 0;
   apologies = 0;
   worstYear = { year: 0, pct: Infinity };
@@ -89,7 +89,7 @@ export class Game {
     return team !== 'cash' && !this.finished && this.alloc[team] >= this.rules.step;
   }
 
-  /** 待機から5人連れてくる */
+  /** 待機から1人連れてくる */
   plus(team: Team): boolean {
     if (!this.canPlus(team)) return false;
     this.alloc[team] += this.rules.step;
@@ -97,7 +97,7 @@ export class Game {
     return true;
   }
 
-  /** そのチームから5人を待機に戻す */
+  /** そのチームから1人を待機に戻す */
   minus(team: Team): boolean {
     if (!this.canMinus(team)) return false;
     this.alloc[team] -= this.rules.step;
@@ -111,7 +111,7 @@ export class Game {
     this.prevAlloc = { ...this.alloc };
   }
 
-  /** 前の月から動かした人数÷5（チームからチームへ5人移すと1回）。sim/market.mjs の play と同じ */
+  /** 前の月から動かした人数（チームからチームへ1人移すと1回）。sim/market.mjs の play と同じ */
   private countMoves(): void {
     const prev = this.prevAlloc;
     if (prev) this.moves += TEAMS.reduce((s, t) => s + Math.abs(this.alloc[t] - prev[t]), 0) / 2 / this.rules.step;
@@ -131,12 +131,12 @@ export class Game {
       const band = this.rules.flatBandPct;
       this.lastMonth[t] = {
         pct,
-        amount: (before * this.alloc[t] * pct) / 10000,
+        amount: (before * (this.alloc[t] / this.rules.staffTotal) * pct) / 100,
         face: this.rules.alwaysFlat.includes(t) ? 'flat' : pct > band ? 'up' : pct < -band ? 'down' : 'flat',
       };
     }
-    this.fund *= 1 + monthReturn(this.alloc, returns, m) / 100;
-    this.ghost *= 1 + monthReturn(this.rules.ghost, returns, m) / 100;
+    this.fund *= 1 + monthReturn(this.alloc, returns, m, this.rules.staffTotal) / 100;
+    this.ghost *= 1 + monthReturn(this.rules.ghost, returns, m, this.rules.staffTotal) / 100;
     this.history.push(this.fund);
     this.ghostHistory.push(this.ghost);
     this.month++;

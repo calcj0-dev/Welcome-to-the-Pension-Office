@@ -30,15 +30,15 @@ describe('T-01 データの検査', () => {
     expect(validateData(c, scenarioData, ja).join()).toMatch(/last is "else"/);
   });
 
-  it('職員が100人・5人単位でないと止まる', () => {
+  it('職員が20人・1人単位でないと止まる', () => {
     const c = clone(config) as Config;
-    c.staff.step = 10;
+    c.staff.step = 5;
     expect(validateData(c, scenarioData, ja).length).toBeGreaterThan(0);
   });
 
-  it('放っておくが25人ずつでないと止まる', () => {
+  it('放っておくが5人ずつでないと止まる', () => {
     const c = clone(config) as Config;
-    c.ghost.domStock = 30;
+    c.ghost.domStock = 6;
     expect(validateData(c, scenarioData, ja).length).toBeGreaterThan(0);
   });
 

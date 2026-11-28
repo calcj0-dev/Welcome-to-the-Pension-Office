@@ -98,38 +98,38 @@ describe('T-04 ニュースの時期', () => {
   });
 });
 
-describe('T-05 配置', () => {
+describe('T-05 配置（20人・1人単位。オーナー 2026-11-28）', () => {
   const g = () => new Game(marketFor('highGrowth'), gameRules);
 
-  it('最初は全員待機、5人単位、合計100', () => {
+  it('最初は全員待機、1人単位、合計20', () => {
     const game = g();
-    expect(game.alloc.cash).toBe(100);
+    expect(game.alloc.cash).toBe(20);
     game.plus('domStock');
-    expect(game.alloc.domStock).toBe(5);
-    expect(Object.values(game.alloc).reduce((a, b) => a + b, 0)).toBe(100);
+    expect(game.alloc.domStock).toBe(1);
+    expect(Object.values(game.alloc).reduce((a, b) => a + b, 0)).toBe(20);
   });
 
   it('待機0で＋5不可、チーム0で−5不可', () => {
     const game = g();
     expect(game.minus('domStock')).toBe(false);
-    setAlloc(game, { domStock: 100, forStock: 0, domBond: 0, forBond: 0, cash: 0 });
+    setAlloc(game, { domStock: 20, forStock: 0, domBond: 0, forBond: 0, cash: 0 });
     expect(game.plus('forStock')).toBe(false);
     expect(game.canPlus('forStock')).toBe(false);
   });
 
-  it('異動は5人を動かした回数。1か月の中は差し引き、最初の配置は数えない', () => {
+  it('異動は1人を動かした回数。1か月の中は差し引き、最初の配置は数えない', () => {
     const game = g();
     game.plus('domStock');
     game.plus('domBond');
     game.start();
     game.advance();
     expect(game.moves).toBe(0);
-    // 債券から株へ5人（−5 と ＋5）＝1回
+    // 債券から株へ1人（−1 と ＋1）＝1回
     game.minus('domBond');
     game.plus('domStock');
     game.advance();
     expect(game.moves).toBe(1);
-    // ＋5 のあと −5 で戻した＝0回
+    // ＋1 のあと −1 で戻した＝0回
     game.plus('forStock');
     game.minus('forStock');
     game.advance();
@@ -191,7 +191,7 @@ describe('T-07 称号（validate_result.md の表、荒れる時代）', () => {
   }
 
   it('どれにも当てはまらなければ新人課長', () => {
-    const avg = { domStock: 50, forStock: 10, domBond: 20, forBond: 20, cash: 0 };
+    const avg = { domStock: 10, forStock: 2, domBond: 4, forBond: 4, cash: 0 };
     expect(titleFor({ avg, moves: 0 }, config.titles)).toBe('t_rookie');
   });
 });

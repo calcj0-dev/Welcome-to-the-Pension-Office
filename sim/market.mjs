@@ -1,8 +1,10 @@
 // BAKA-109 国民の年金を運用せよ：値動きとシナリオの参照実装
-// 1人＝年金全体の1％。毎月、配置どおりの割合で働く（配置を変えなければ割合はそのまま）
+// 職員は20人。1人＝年金全体の5％（オーナー 2026-11-28。もとは100人・1人1％）。毎月、配置どおりの割合で働く（配置を変えなければ割合はそのまま）
 import seedrandom from 'seedrandom';
 
 export const TEAMS = ['domStock', 'forStock', 'domBond', 'forBond', 'cash'];
+/** 職員の人数 */
+export const STAFF = 20;
 
 const gauss = (rng) => Math.sqrt(-2 * Math.log(rng() || 1e-12)) * Math.cos(2 * Math.PI * rng());
 
@@ -42,10 +44,10 @@ export function generate(spec, seed) {
   return { months, returns: r, news };
 }
 
-/** 配置（各チームの人数。合計100）で1か月働かせる */
-export const monthReturn = (alloc, ret, m) => TEAMS.reduce((s, t) => s + (alloc[t] / 100) * ret[t][m], 0);
+/** 配置（各チームの人数。合計20）で1か月働かせる */
+export const monthReturn = (alloc, ret, m) => TEAMS.reduce((s, t) => s + (alloc[t] / STAFF) * ret[t][m], 0);
 
-/** 20年を通して遊ぶ。strategy(state) が新しい配置を返す（5人単位） */
+/** 20年を通して遊ぶ。strategy(state) が新しい配置を返す（1人単位） */
 export function play(scn, strategy, start = 100) {
   let fund = start, alloc = strategy.init(), moves = 0, worstYear = Infinity, worstYearNo = 0, yearStart = fund, apologies = 0;
   const sum = Object.fromEntries(TEAMS.map((t) => [t, 0]));
@@ -54,7 +56,7 @@ export function play(scn, strategy, start = 100) {
   for (let m = 0; m < scn.months; m++) {
     const n = newsAt.get(m - 1); // ニュースは月の終わりに届く（その月の値動きにはもう間に合わない）
     const next = strategy.step({ m, alloc: { ...alloc }, news: n, fund, scn });
-    if (next) { moves += TEAMS.reduce((s, t) => s + Math.abs(next[t] - alloc[t]), 0) / 2 / 5; alloc = next; }
+    if (next) { moves += TEAMS.reduce((s, t) => s + Math.abs(next[t] - alloc[t]), 0) / 2; alloc = next; }
     for (const t of TEAMS) sum[t] += alloc[t];
     fund *= 1 + monthReturn(alloc, scn.returns, m) / 100;
     if (m % 12 === 11) {

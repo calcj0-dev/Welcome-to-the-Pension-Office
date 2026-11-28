@@ -128,19 +128,16 @@ button {
   min-width: 72px;
 }
 
-/* ---- 運用画面（設計書 2 S3） ---- */
+/* ---- 運用画面（設計書 2 S3）：事務所の見取り図。画面の縦いっぱいを使う ---- */
 .screen-office {
-  padding: 0 12px 12px;
+  height: 100dvh;
+  overflow: hidden;
+  padding: 0 8px 4px;
   gap: 6px;
 }
 
 .office-head {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: var(--bg);
-  padding: 8px 0 6px;
-  border-bottom: 1px solid #e3e7ed;
+  padding: 6px 4px 4px;
 }
 
 .office-bar {
@@ -148,11 +145,13 @@ button {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  min-height: 36px;
 }
 
 .date {
   font-weight: 700;
-  font-size: 16px;
+  font-size: 15px;
+  white-space: nowrap;
 }
 
 .controls {
@@ -160,21 +159,28 @@ button {
   gap: 4px;
 }
 
+.money-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  margin-top: 2px;
+}
+
 .fund-line {
-  font-size: 20px;
-  font-weight: 700;
-  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .ghost-line {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-sub);
 }
 
 .swatch {
   display: inline-block;
-  width: 18px;
-  margin-right: 6px;
+  width: 16px;
+  margin-right: 5px;
   vertical-align: middle;
   border-top: 2px solid #1a1f2b;
 }
@@ -183,98 +189,152 @@ button {
   border-top: 2px dashed #8a93a3;
 }
 
-.teams {
+/* 見取り図：2×2 の部屋と、真ん中に重ねた待機の部屋 */
+.floor {
+  /* 左右の部屋の「−1」「＋1」にかぶらない幅 */
+  --lobby-w: clamp(104px, calc(100% - 236px), 150px);
+  --lobby-h: 124px;
+  --steps: 56px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #e9e4da;
+}
+
+.room {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  min-height: 0;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background:
+    linear-gradient(color-mix(in srgb, var(--team) 10%, #fbf8f2), color-mix(in srgb, var(--team) 10%, #fbf8f2)) padding-box,
+    var(--team) border-box;
+  border: 3px solid transparent;
 }
 
-.team {
+/* 待機の部屋のぶんだけ、内側の角をあける */
+.room.pos-top {
+  padding-bottom: calc(var(--lobby-h) / 2 + 6px);
+}
+
+.room.pos-bottom {
+  flex-direction: column-reverse;
+  padding-top: calc(var(--lobby-h) / 2 + 6px);
+}
+
+.room-label {
   position: relative;
-  border-radius: 12px;
-  padding: 6px 8px 6px 10px;
-  background: color-mix(in srgb, var(--team) 9%, #fff);
-  border-left: 4px solid var(--team);
-}
-
-.team-head {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 22px;
 }
 
-.team-name {
-  font-weight: 700;
-  font-size: 14px;
+.room.pos-right .room-label {
+  flex-direction: row-reverse;
+}
+
+.room-name {
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .count {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-sub);
 }
 
-.steps {
-  margin-left: auto;
-  display: flex;
-  gap: 6px;
-}
-
-.btn-step {
-  min-width: 52px;
-  min-height: 44px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.btn-plus {
-  border-color: var(--team);
-}
-
-.staff-wrap {
-  position: relative;
-  min-height: 30px;
-}
-
-.staff {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 4px;
-  min-height: 30px;
-  align-items: flex-end;
+.seats {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  /* 横5列×4段で20人が必ず収まる */
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 32px;
+  align-content: start;
+  gap: 2px;
+  padding: 4px 0;
+  overflow: hidden;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
-.figure {
+.room.pos-bottom .seats {
+  align-content: end;
+}
+
+/* 右の部屋は右から詰める */
+.room.pos-right .seats {
+  direction: rtl;
+}
+
+.seat {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  height: 32px;
+}
+
+.person {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  width: 18px;
+  width: 22px;
 }
 
 .face {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
 }
 
 .body {
   width: 14px;
-  height: 9px;
+  height: 10px;
   margin-top: 1px;
   border-radius: 6px 6px 2px 2px;
   background: var(--team);
 }
 
-.running .figure {
-  animation: bob 0.9s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.18s);
+.desk {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  z-index: 2;
+  height: 9px;
+  border-radius: 3px;
+  background: #b9a27f;
+  box-shadow: inset 0 -2px 0 #9a845f;
 }
 
-.running .team-cash .figure {
-  animation-duration: 2.4s;
+.seat.strolling .desk {
+  z-index: 0;
 }
 
-@keyframes bob {
+.running .seat .person {
+  animation: work 0.8s ease-in-out infinite;
+}
+
+.running .seat:nth-child(3n + 1) .person {
+  animation-delay: -0.3s;
+}
+
+.running .seat:nth-child(3n + 2) .person {
+  animation-delay: -0.55s;
+}
+
+@keyframes work {
   0%,
   100% {
     transform: translateY(0);
@@ -284,22 +344,161 @@ button {
   }
 }
 
-.pops {
+/* ときどき席を立って少し歩き、また戻る */
+.running .seat.strolling .person {
+  animation: stroll 2.2s ease-in-out;
+}
+
+@keyframes stroll {
+  0% {
+    transform: translate(0, 0);
+  }
+  35%,
+  60% {
+    transform: translate(var(--sx), var(--sy));
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.room-steps {
   position: absolute;
-  right: 0;
-  bottom: 4px;
+  display: flex;
+  gap: 6px;
+}
+
+.room.pos-top .room-steps {
+  bottom: 6px;
+}
+
+.room.pos-bottom .room-steps {
+  top: 6px;
+}
+
+.room.pos-left .room-steps {
+  left: 6px;
+}
+
+.room.pos-right .room-steps {
+  right: 6px;
+}
+
+.btn-step {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 800;
+  background: #fff;
+}
+
+.btn-plus {
+  border: 2px solid var(--team);
+}
+
+/* 真ん中の待機の部屋 */
+.lobby {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: var(--lobby-w);
+  height: var(--lobby-h);
+  transform: translate(-50%, -50%);
+  padding: 4px 8px 6px;
+  box-shadow: 0 0 0 4px #e9e4da;
+}
+
+.lobby .seats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 0;
+  padding: 0;
+}
+
+.lobby .person {
+  width: 17px;
+}
+
+.seat.sleeper {
+  width: 17px;
+  height: 20px;
+}
+
+.sleeper .face {
+  font-size: 13px;
+}
+
+.sleeper .body {
+  width: 10px;
+  height: 6px;
+}
+
+.running .sleeper .person {
+  animation: wander var(--wander) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes wander {
+  0%,
+  30% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(var(--dx));
+  }
+}
+
+.sofa {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 5px;
+  height: 10px;
+  border-radius: 6px;
+  background: #cfc6e8;
+  opacity: 0.8;
+}
+
+/* 異動で歩いて移る人 */
+.walkers {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.walker {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.pops {
+  position: relative;
+  flex: 1;
+  min-height: 20px;
   pointer-events: none;
 }
 
 .pop {
   position: absolute;
-  right: 0;
+  left: 0;
   bottom: 0;
   white-space: nowrap;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 800;
   color: var(--text);
   animation: pop 1.2s ease-out forwards;
+}
+
+.room.pos-right .pop {
+  left: auto;
+  right: 0;
 }
 
 .pop-down {
@@ -316,21 +515,21 @@ button {
   }
   100% {
     opacity: 0;
-    transform: translateY(-22px);
+    transform: translateY(-18px);
   }
 }
 
 .bubble {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-  padding: 6px 10px;
+  left: 4px;
+  right: 4px;
+  top: 30px;
+  z-index: 5;
+  padding: 6px 8px;
   border-radius: 10px;
   background: #fff;
   border: 2px solid var(--team);
-  font-size: 13px;
+  font-size: 12px;
   box-shadow: 0 2px 8px rgb(0 0 0 / 12%);
   opacity: 0;
   pointer-events: none;
@@ -341,31 +540,47 @@ button {
   opacity: 1;
 }
 
-.chart-box {
-  margin-top: 4px;
+.room.pos-bottom .bubble,
+.lobby .bubble {
+  top: auto;
+  bottom: 30px;
+}
+
+/* 下の帯：折れ線または「運用開始」 */
+.strip {
+  flex: none;
+  height: 60px;
 }
 
 .chart {
   display: block;
   width: 100%;
-  height: 110px;
+  height: 60px;
 }
 
 .note {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text-sub);
   text-align: right;
 }
 
+.chart-box {
+  margin-top: 4px;
+}
+
+.chart-box .chart {
+  height: 110px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .running .figure {
+  .running .seat .person,
+  .running .sleeper .person {
     animation: none;
   }
 }
 
 /* ---- 最初の配置（設計書 2 S2） ---- */
 .countdown {
-  margin-top: 2px;
   font-size: 15px;
   font-weight: 700;
   color: #b42318;
@@ -373,10 +588,10 @@ button {
 
 .setup-start {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 8px;
-  padding: 10px 0;
+  gap: 14px;
+  height: 100%;
 }
 
 .setup-left {
@@ -385,7 +600,7 @@ button {
 }
 
 .btn-begin {
-  min-width: 220px;
+  min-width: 180px;
   min-height: 52px;
   font-size: 18px;
 }
@@ -770,4 +985,36 @@ button {
 .screen-result .disclaimer {
   font-size: 11px;
   color: var(--text-sub);
+}
+
+/* 背の低いスマホ（縦700px以下）：全体を少し詰める */
+@media (max-height: 700px) {
+  .office-head {
+    padding-top: 2px;
+  }
+
+  .fund-line {
+    font-size: 16px;
+  }
+
+  .strip,
+  .strip .chart {
+    height: 48px;
+  }
+
+  .btn-begin {
+    min-height: 46px;
+  }
+
+  .seats {
+    grid-auto-rows: 28px;
+  }
+
+  .seat {
+    height: 28px;
+  }
+
+  .face {
+    font-size: 14px;
+  }
 }

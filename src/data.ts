@@ -47,15 +47,15 @@ export function validateData(config: Config, scenarios: ScenariosJson, ja: Messa
   const msg = ja as unknown as Record<string, Record<string, unknown>>;
   const text = (section: string, key: string) => isText(msg[section]?.[key]);
 
-  need(config.staff.total === 100 && config.staff.step === 5, 'staff: 100 people in steps of 5');
+  need(config.staff.total === 20 && config.staff.step === 1, 'staff: 20 people in steps of 1');
   need(
     JSON.stringify(config.teams.map((t) => t.id)) === JSON.stringify(TEAMS) &&
       TEAMS.every((t) => text('teams', t) && text('teamLines', t)),
     'teams: 5 teams with name and line',
   );
   need(
-    TEAMS.reduce((s, t) => s + (config.ghost[t] ?? 0), 0) === 100 && config.ghost.cash === 0,
-    'ghost: 25 people in each of 4 teams',
+    TEAMS.reduce((s, t) => s + (config.ghost[t] ?? 0), 0) === config.staff.total && config.ghost.cash === 0,
+    'ghost: 5 people in each of 4 teams',
   );
   need(scenarios.scenarios.length === 4, 'scenarios: 4 scenarios');
   for (const s of scenarios.scenarios) {

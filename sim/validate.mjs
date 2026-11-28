@@ -10,9 +10,9 @@ let ok = true;
 const check = (cond, msg) => { console.log(`${cond ? 'OK ' : '★NG'} ${msg}`); if (!cond) ok = false; };
 
 console.log('<!-- node validate.mjs の出力（2026-11-28） -->\n# 確かめの結果\n\n## 1. データの検査');
-check(C.staff.total === 100 && C.staff.step === 5, '職員100人・5人単位');
+check(C.staff.total === 20 && C.staff.step === 1, '職員20人・1人単位');
 check(JSON.stringify(C.teams.map((t) => t.id)) === JSON.stringify(TEAMS) && TEAMS.every((t) => J.teams[t] && J.teamLines[t]), '5つのチーム（国内株・海外株・国内債券・海外債券・待機）に名前と一言');
-check(Object.values(C.ghost).reduce((a, b) => a + b, 0) === 100 && C.ghost.cash === 0, '放っておく＝4チームに25人ずつ');
+check(Object.values(C.ghost).reduce((a, b) => a + b, 0) === 20 && C.ghost.cash === 0, '放っておく＝4チームに5人ずつ');
 check(C.time.msPerMonth === 1500 && JSON.stringify(C.time.speeds) === '[1,2,4]' && C.time.startCountdownSec === 10, '1.5秒＝1か月・倍速2・4倍・運用開始まで10秒');
 check(S.scenarios.length === 4 && S.scenarios.every((s) => J.scenarios[s.id] && J.scenarioLines[s.id]), '4つのシナリオに名前と一言');
 for (const s of S.scenarios.filter((x) => x.fixed)) {
