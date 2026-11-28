@@ -217,3 +217,19 @@ describe('ポンポンと時代の選び方', () => {
     expect([0, 0.25, 0.5, 0.75, 0.999].map((r) => pickScenario(() => r))).toEqual([...SCENARIO_IDS, SCENARIO_IDS[3]]);
   });
 });
+
+describe('顔', () => {
+  it('待機はいつも 😴、ほかは値動きで変わる', () => {
+    const game = new Game(marketFor('turbulent'), gameRules);
+    game.start();
+    const cash = new Set<string>();
+    const dom = new Set<string>();
+    while (!game.finished) {
+      game.advance();
+      cash.add(game.lastMonth.cash!.face);
+      dom.add(game.lastMonth.domStock!.face);
+    }
+    expect([...cash]).toEqual(['flat']);
+    expect(dom.size).toBeGreaterThan(1);
+  });
+});

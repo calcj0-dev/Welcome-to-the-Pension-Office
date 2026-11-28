@@ -23,7 +23,7 @@ export type Config = {
   staff: { total: number; step: number; perStaffShare: number };
   fund: { start: number; unitLabel: string };
   teams: { id: string; color: string; group: string }[];
-  faces: { up: string; flat: string; down: string; flatBandPct: number };
+  faces: { up: string; flat: string; down: string; flatBandPct: number; alwaysFlat: Team[] };
   ghost: Alloc;
   pressConference: { yearReturnAtMost: number };
   titles: TitleRule[];
@@ -111,6 +111,7 @@ export const gameRules: GameRules = {
   ghost: config.ghost,
   pressAtMost: config.pressConference.yearReturnAtMost,
   flatBandPct: config.faces.flatBandPct,
+  alwaysFlat: config.faces.alwaysFlat,
   titles: config.titles,
 };
 

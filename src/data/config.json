@@ -53,7 +53,10 @@
     "up": "😀",
     "flat": "😴",
     "down": "😵",
-    "flatBandPct": 0.1
+    "flatBandPct": 0.1,
+    "alwaysFlat": [
+      "cash"
+    ]
   },
   "ghost": {
     "domStock": 25,

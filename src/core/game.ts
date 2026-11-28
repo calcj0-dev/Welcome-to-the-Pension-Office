@@ -14,6 +14,8 @@ export type GameRules = {
   pressAtMost: number;
   /** 顔を決める幅（%）。+この値より上で up、-この値より下で down */
   flatBandPct: number;
+  /** いつも 😴 のチーム（待機。オーナー 2026-11-28） */
+  alwaysFlat: Team[];
   titles: TitleRule[];
 };
 
@@ -130,7 +132,7 @@ export class Game {
       this.lastMonth[t] = {
         pct,
         amount: (before * this.alloc[t] * pct) / 10000,
-        face: pct > band ? 'up' : pct < -band ? 'down' : 'flat',
+        face: this.rules.alwaysFlat.includes(t) ? 'flat' : pct > band ? 'up' : pct < -band ? 'down' : 'flat',
       };
     }
     this.fund *= 1 + monthReturn(this.alloc, returns, m) / 100;
