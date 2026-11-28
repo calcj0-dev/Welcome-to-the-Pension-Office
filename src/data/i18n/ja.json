@@ -7,7 +7,6 @@
   },
   "title": {
     "start": "運用を始める",
-    "chooseScenario": "時代を選ぶ",
     "how": "遊び方",
     "portal": "ほかのアプリ（Ted App Lab）",
     "credit": "つくった人：@shooojp19",
@@ -118,7 +117,6 @@
     "share": "Xでシェア",
     "save": "画像を保存",
     "retry": "もう一回",
-    "otherScenario": "ほかの時代で",
     "tameru": "TAMERU",
     "follow": "フォローする",
     "portal": "ほかのアプリ（Ted App Lab）"
