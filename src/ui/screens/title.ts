@@ -7,6 +7,7 @@ import type { ScreenFactory } from '../app';
 import { button, externalLink, h, linkButton } from '../dom';
 import { openHow, openPrivacy } from '../modal';
 import { soundButton } from '../parts/soundButton';
+import { titleArt } from '../parts/titleArt';
 
 export const titleScreen: ScreenFactory = (app) => ({
   el: h('section', { className: 'screen screen-title' }, [
@@ -16,6 +17,7 @@ export const titleScreen: ScreenFactory = (app) => ({
     ]),
     h('h1', { className: 'title', text: t('meta.name') }),
     h('p', { className: 'tagline', text: t('meta.tagline') }),
+    titleArt(),
     button(t('title.start'), () => app.go('office'), 'btn btn-primary btn-start'),
     h('nav', { className: 'link-row' }, [linkButton(t('title.how'), openHow), linkButton(t('privacy.title'), openPrivacy)]),
     h('div', { className: 'title-links' }, [
