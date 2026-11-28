@@ -80,7 +80,7 @@ export const officeScreen: ScreenFactory = (app) => {
     },
   });
 
-  // ---- 下の帯：最初の配置では「運用開始」、運用中は折れ線 ----
+  // ---- 最初の配置では下に「運用開始」の帯。運用中は上の金額の下に折れ線（オーナー 2026-11-28） ----
   const chart = createChart(game.market.months, { self: '#1a1f2b', ghost: '#8a93a3', grid: '#e3e7ed' });
   const leftText = h('span', { className: 'setup-left' });
   const startBox = h('div', { className: 'setup-start' }, [leftText, button(t('setup.start'), () => begin(), 'btn btn-primary btn-begin')]);
@@ -203,7 +203,8 @@ export const officeScreen: ScreenFactory = (app) => {
     game.start();
     el.classList.remove('is-setup');
     bar.replaceChildren(dateBox, controls);
-    strip.replaceChildren(chart.el);
+    strip.remove();
+    header.append(h('div', { className: 'head-chart' }, [chart.el]));
     chart.update(game.history, game.ghostHistory);
     syncClock();
     clock.start();

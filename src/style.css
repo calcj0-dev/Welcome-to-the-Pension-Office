@@ -546,7 +546,15 @@ button {
   bottom: 30px;
 }
 
-/* 下の帯：折れ線または「運用開始」 */
+/* 上の折れ線（運用中）と、下の「運用開始」の帯（最初の配置） */
+.head-chart {
+  margin-top: 4px;
+}
+
+.head-chart .chart {
+  height: 56px;
+}
+
 .strip {
   flex: none;
   height: 60px;
@@ -992,7 +1000,7 @@ button {
   }
 
   .strip,
-  .strip .chart {
+  .head-chart .chart {
     height: 48px;
   }
 
