@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "time": {
+    "msPerMonth": 1500,
+    "speeds": [
+      1,
+      2,
+      4
+    ],
+    "startCountdownSec": 10,
+    "pauseOnNews": true,
+    "settlementMs": 2000,
+    "pressConferenceMs": 3000,
+    "editWhilePaused": true
+  },
+  "staff": {
+    "total": 100,
+    "step": 5,
+    "perStaffShare": 0.01
+  },
+  "fund": {
+    "start": 100000000000000,
+    "unitLabel": "兆円"
+  },
+  "teams": [
+    {
+      "id": "domStock",
+      "color": "#E5534B",
+      "group": "stock"
+    },
+    {
+      "id": "forStock",
+      "color": "#3B82F6",
+      "group": "stock"
+    },
+    {
+      "id": "domBond",
+      "color": "#22A06B",
+      "group": "bond"
+    },
+    {
+      "id": "forBond",
+      "color": "#38BDF8",
+      "group": "bond"
+    },
+    {
+      "id": "cash",
+      "color": "#9CA3AF",
+      "group": "cash"
+    }
+  ],
+  "faces": {
+    "up": "😀",
+    "flat": "😴",
+    "down": "😵",
+    "flatBandPct": 0.1
+  },
+  "ghost": {
+    "domStock": 25,
+    "forStock": 25,
+    "domBond": 25,
+    "forBond": 25,
+    "cash": 0
+  },
+  "pressConference": {
+    "yearReturnAtMost": -0.1
+  },
+  "titles": [
+    {
+      "id": "t_mania",
+      "rule": "movesAtLeast",
+      "value": 60
+    },
+    {
+      "id": "t_sleepy",
+      "rule": "avgAtLeast",
+      "group": "cash",
+      "value": 30
+    },
+    {
+      "id": "t_gamble",
+      "rule": "avgAtLeast",
+      "group": "stock",
+      "value": 80
+    },
+    {
+      "id": "t_safe",
+      "rule": "avgAtLeast",
+      "group": "bond",
+      "value": 80
+    },
+    {
+      "id": "t_balance",
+      "rule": "allTeamsAvgBetween",
+      "teams": [
+        "domStock",
+        "forStock",
+        "domBond",
+        "forBond"
+      ],
+      "min": 15,
+      "max": 35
+    },
+    {
+      "id": "t_rookie",
+      "rule": "else"
+    }
+  ],
+  "sounds": {
+    "earn": "chalin",
+    "move": "pi",
+    "newsSudden": "pinponpanpon",
+    "newsNotice": "poron",
+    "settlementUp": null,
+    "press": "shutter",
+    "finish": "fanfare"
+  },
+  "hashtag": "年金運用課へようこそ",
+  "storageKey": "baka109.v1",
+  "links": {
+    "portal": "https://app-lab-rust.vercel.app/?utm_source=bakage&utm_medium=game&utm_campaign=baka109",
+    "tameru": "https://tameru-lovat.vercel.app/?utm_source=bakage&utm_medium=game&utm_campaign=baka109",
+    "follow": "https://x.com/shooojp19"
+  }
+}
