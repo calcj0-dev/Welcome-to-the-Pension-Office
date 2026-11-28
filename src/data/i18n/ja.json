@@ -78,6 +78,7 @@
     "heading": "{year}年目の決算",
     "result": "{sign}{pct}%",
     "upVoice": "国民の声：……（誰も見ていない）",
+    "smallDownVoice": "国民の声：「あれ、ちょっと減ってない？」（週刊誌が気づき始めた）",
     "downHeadline": "年金、過去最大の赤字！"
   },
   "press": {
