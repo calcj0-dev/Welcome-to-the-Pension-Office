@@ -1,6 +1,6 @@
 # 年金運用課へようこそ（Welcome to the Pension Office）
 
-100人の職員で、架空の国「ナンデモ共和国」の年金を20年運用するブラウザゲーム（BAKA-109）。
+20人の職員で、架空の国「ナンデモ共和国」の年金を20年運用するブラウザゲーム（BAKA-109）。
 
 - 進捗：[docs/ロードマップ.md](docs/ロードマップ.md)
 - 公開URL（仮）：https://welcome-to-the-pension-office.vercel.app/

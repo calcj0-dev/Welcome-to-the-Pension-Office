@@ -1,15 +1,11 @@
 // M1 ニュース・M2 決算・M3 記者会見（設計書 1.5・1.6・2）
 
 import { scenarioData } from '../../data';
+import { pctVars } from '../../core/format';
 import type { News } from '../../core/types';
 import { list, t } from '../../i18n';
 import { button, h } from '../dom';
 
-/** 年の増減率（0.123）→ 差し込み {sign}{pct} */
-export function pctVars(pct: number): { sign: string; pct: string } {
-  const v = Math.abs(pct * 100).toFixed(1);
-  return { sign: pct > 0 ? '+' : pct < 0 && v !== '0.0' ? '−' : '', pct: v };
-}
 
 /** M1 ニュースのカード。配置の操作をじゃましないよう、画面の下に出す */
 export function newsCard(news: News, onClose: () => void): HTMLElement {
@@ -32,6 +28,14 @@ export function settlementCard(year: number, pct: number, press: boolean): HTMLE
     h('p', { className: 'settlement-heading', text: t('settlement.heading', { year }) }),
     h('p', { className: 'settlement-result', text: t('settlement.result', pctVars(pct)) }),
     h('p', { className: press ? 'settlement-headline' : 'settlement-voice', text: voice }),
+  ]);
+}
+
+/** 20年の終わりの区切り（オーナー 2026-11-28）。このあと結果画面へ移る */
+export function finishCard(): HTMLElement {
+  return h('div', { className: 'dock-card finish-card', attrs: { role: 'status' } }, [
+    h('p', { className: 'finish-heading', text: t('finish.heading') }),
+    h('p', { className: 'finish-sub', text: t('finish.sub') }),
   ]);
 }
 

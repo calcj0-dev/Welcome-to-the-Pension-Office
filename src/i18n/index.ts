@@ -47,7 +47,7 @@ export function t(key: MessageKey, vars?: Vars): string {
 }
 
 /** 文の一覧（記者会見の答えなど） */
-export function list(key: 'press.answers'): string[] {
+export function list(key: 'press.answers' | 'how.more'): string[] {
   const v = lookup(key);
   return Array.isArray(v) ? (v as string[]) : [];
 }

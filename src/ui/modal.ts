@@ -1,7 +1,7 @@
 // M4 遊び方・プライバシー（設計書 2）。<dialog> で重ねて出す
 
 import { config } from '../data';
-import { t } from '../i18n';
+import { list, t } from '../i18n';
 import { button, externalLink, h } from './dom';
 
 export function openModal(heading: string, body: (Node | string)[]): void {
@@ -37,7 +37,11 @@ export function openConfirm(text: string, yes: string, no: string, onYes: () => 
 }
 
 export function openHow(): void {
-  openModal(t('title.how'), [h('p', { text: t('how.body') })]);
+  const sec = config.time.msPerMonth / 1000;
+  openModal(t('title.how'), [
+    h('p', { text: t('how.body', { sec }) }),
+    h('ul', { className: 'how-list' }, list('how.more').map((line) => h('li', { text: line }))),
+  ]);
 }
 
 export function openPrivacy(): void {

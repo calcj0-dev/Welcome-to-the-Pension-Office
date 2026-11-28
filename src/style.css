@@ -697,6 +697,21 @@ button {
   font-weight: 800;
 }
 
+/* ---- 20年の終わり（オーナー 2026-11-28） ---- */
+.finish-card {
+  text-align: center;
+}
+
+.finish-heading {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.finish-sub {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
 /* ---- 記者会見（設計書 1.6・2 M3） ---- */
 .press {
   position: fixed;
@@ -847,6 +862,15 @@ button {
   margin-bottom: 16px;
 }
 
+.how-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.how-list li + li {
+  margin-top: 4px;
+}
+
 .modal .btn-close {
   display: block;
   margin-left: auto;
@@ -863,10 +887,6 @@ button {
   font-size: 22px;
 }
 
-.result-scenario-line {
-  color: var(--text-sub);
-  font-size: 14px;
-}
 
 .result-fund {
   font-size: 20px;
@@ -933,12 +953,32 @@ button {
 
 .result-title {
   border-radius: 14px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   background: var(--surface);
+  border: 2px solid var(--text);
+  text-align: center;
+  /* 一拍おいて称号を出す（オーナー 2026-11-28） */
+  animation: title-reveal 0.5s ease-out 0.35s both;
+}
+
+@keyframes title-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  70% {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-title {
+    animation: none;
+  }
 }
 
 .result-title-name {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 800;
 }
 

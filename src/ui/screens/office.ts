@@ -11,14 +11,14 @@ import { setLastPlay } from '../../game/lastResult';
 import { t } from '../../i18n';
 import type { ScreenFactory } from '../app';
 import { button, h } from '../dom';
-import { newsCard, pressScene, settlementCard } from '../modals/cards';
+import { finishCard, newsCard, pressScene, settlementCard } from '../modals/cards';
 import { openConfirm } from '../modal';
 import { createChart } from '../parts/chart';
 import { createFloor } from '../parts/floor';
 
 const WORKING_TEAMS = TEAMS.filter((x) => x !== 'cash');
-/** 20年おわりから結果画面までの間 */
-const FINISH_MS = 1200;
+/** 20年おわりの区切りを出してから結果画面へ移るまで */
+const FINISH_MS = 2200;
 
 export const officeScreen: ScreenFactory = (app) => {
   // 開発用：?scenario=turbulent で時代を決める（公開版では無視する）
@@ -176,6 +176,7 @@ export const officeScreen: ScreenFactory = (app) => {
         dock.replaceChildren();
       } else if (e.kind === 'finish') {
         setLastPlay({ scenario, game });
+        dock.replaceChildren(finishCard());
         await wait(FINISH_MS);
         if (alive) app.go('result');
         return;
