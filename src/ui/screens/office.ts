@@ -6,6 +6,7 @@ import { Game, type Face, type GameEvent } from '../../core/game';
 import { fundText, popText } from '../../core/format';
 import { TEAMS, type Team } from '../../core/types';
 import { Clock } from '../../game/clock';
+import { setLastPlay } from '../../game/lastResult';
 import { t } from '../../i18n';
 import type { ScreenFactory } from '../app';
 import { button, h } from '../dom';
@@ -15,6 +16,8 @@ import { createChart } from '../parts/chart';
 const WORKING_TEAMS = TEAMS.filter((x) => x !== 'cash');
 const PER_FIGURE = 5;
 const LINE_MS = 2200;
+/** 20年おわりから結果画面までの間 */
+const FINISH_MS = 1200;
 
 type Row = {
   root: HTMLElement;
@@ -26,7 +29,7 @@ type Row = {
   figures: number;
 };
 
-export const officeScreen: ScreenFactory = () => {
+export const officeScreen: ScreenFactory = (app) => {
   // 開発用：?scenario=turbulent で時代を決める（公開版では無視する）
   const devScenario = import.meta.env.DEV ? new URLSearchParams(location.search).get('scenario') : null;
   const scenario = devScenario ?? pickScenario();
@@ -205,7 +208,11 @@ export const officeScreen: ScreenFactory = () => {
         await new Promise<void>((resolve) => dock.replaceChildren(newsCard(e.news, resolve)));
         dock.replaceChildren();
       } else if (e.kind === 'finish') {
-        el.classList.add('finished'); // 結果画面は #5
+        el.classList.add('finished');
+        setLastPlay({ scenario, game });
+        await wait(FINISH_MS);
+        if (alive) app.go('result');
+        return;
       }
     }
     busy = false;

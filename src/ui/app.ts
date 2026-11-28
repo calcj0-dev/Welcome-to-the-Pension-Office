@@ -1,6 +1,6 @@
 // 画面の切り替え。ページの読み込みは起こさない
 
-export type ScreenName = 'title' | 'office';
+export type ScreenName = 'title' | 'office' | 'result';
 export type ScreenView = { el: HTMLElement; unmount?: () => void };
 export type App = { go(screen: ScreenName): void };
 export type ScreenFactory = (app: App) => ScreenView;

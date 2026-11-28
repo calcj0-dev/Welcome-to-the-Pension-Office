@@ -1,0 +1,27 @@
+// M4 遊び方・プライバシー（設計書 2）。<dialog> で重ねて出す
+
+import { t } from '../i18n';
+import { button, h } from './dom';
+
+export function openModal(heading: string, body: (Node | string)[]): void {
+  const dialog = h('dialog', { className: 'modal' }, [
+    h('h2', { className: 'modal-heading', text: heading }),
+    h('div', { className: 'modal-body' }, body),
+    button(t('news.close'), () => dialog.close(), 'btn btn-primary btn-close'),
+  ]);
+  dialog.addEventListener('close', () => dialog.remove());
+  // 外側を押しても閉じる
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
+export function openHow(): void {
+  openModal(t('title.how'), [h('p', { text: t('how.body') })]);
+}
+
+export function openPrivacy(): void {
+  openModal(t('privacy.title'), [h('p', { text: t('privacy.body') })]);
+}

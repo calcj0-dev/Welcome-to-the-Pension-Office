@@ -573,3 +573,192 @@ button {
     animation: none;
   }
 }
+
+/* ---- タイトルの導線 ---- */
+.link,
+.link-row button {
+  color: #2f5fd0;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  padding: 8px 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.link-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.title-links {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.title-links .link {
+  display: inline-block;
+  padding: 6px 4px;
+}
+
+/* ---- 遊び方・プライバシー（M4） ---- */
+.modal {
+  width: min(calc(100% - 32px), 420px);
+  border: none;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 25%);
+}
+
+.modal::backdrop {
+  background: rgb(14 17 26 / 55%);
+}
+
+.modal-heading {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.modal-body {
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.modal .btn-close {
+  display: block;
+  margin-left: auto;
+}
+
+/* ---- 結果（S4） ---- */
+.screen-result {
+  gap: 12px;
+  padding-top: 20px;
+}
+
+.result-heading {
+  margin: 0;
+  font-size: 22px;
+}
+
+.result-scenario-line {
+  color: var(--text-sub);
+  font-size: 14px;
+}
+
+.result-fund {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.result-vs {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.result-lose {
+  color: #b42318;
+}
+
+.legend {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.result-facts {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 15px;
+}
+
+.result-alloc h2,
+.result-title h2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.alloc-bar {
+  display: flex;
+  gap: 2px;
+  height: 20px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.alloc-seg {
+  min-width: 2px;
+}
+
+.alloc-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.alloc-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.result-title {
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: var(--surface);
+}
+
+.result-title-name {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.result-title-line {
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.btn-wide {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  font-size: 17px;
+  text-align: center;
+  text-decoration: none;
+  line-height: 50px;
+  padding: 0;
+}
+
+.result-apps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #e3e7ed;
+  text-align: center;
+  font-size: 14px;
+}
+
+.result-closing {
+  font-weight: 700;
+}
+
+.btn-tameru {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.screen-result .disclaimer {
+  font-size: 11px;
+  color: var(--text-sub);
+}
