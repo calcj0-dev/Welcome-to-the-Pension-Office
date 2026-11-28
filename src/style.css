@@ -580,12 +580,6 @@ button {
 }
 
 /* ---- 最初の配置（設計書 2 S2） ---- */
-.countdown {
-  font-size: 15px;
-  font-weight: 700;
-  color: #b42318;
-}
-
 .setup-start {
   display: flex;
   justify-content: center;

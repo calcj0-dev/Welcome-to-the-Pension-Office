@@ -7,7 +7,6 @@
       2,
       4
     ],
-    "startCountdownSec": 10,
     "pauseOnNews": true,
     "settlementMs": 2000,
     "pressConferenceMs": 3000,

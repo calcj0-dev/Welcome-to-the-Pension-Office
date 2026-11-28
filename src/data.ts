@@ -14,7 +14,6 @@ export type Config = {
   time: {
     msPerMonth: number;
     speeds: number[];
-    startCountdownSec: number;
     pauseOnNews: boolean;
     settlementMs: number;
     pressConferenceMs: number;

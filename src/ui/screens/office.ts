@@ -1,6 +1,6 @@
 // S2 最初の配置・S3 運用画面（設計書 1.1〜1.6・2）。時代はランダムで、画面には出さない。
 // 画面は事務所の見取り図（四隅に4つの部屋、真ん中に待機の部屋。オーナー 2026-11-28）。
-// 流れ：最初の配置（10秒）→ 運用。1か月ごとに起きたこと（決算 → 記者会見 → ニュース）を順に出し、その間は時間を止める
+// 流れ：最初の配置（「運用開始」を押すまで待つ。カウントダウンはなし：オーナー 2026-11-28）→ 運用。1か月ごとに起きたこと（決算 → 記者会見 → ニュース）を順に出し、その間は時間を止める
 
 import { config, gameRules, marketFor, pickScenario, teamColor } from '../../data';
 import { Game, type Face, type GameEvent } from '../../core/game';
@@ -31,8 +31,6 @@ export const officeScreen: ScreenFactory = (app) => {
   let userPaused = false;
   /** 決算・記者会見・ニュースを出している間 */
   let busy = false;
-  let countdown = config.time.startCountdownSec;
-  let countdownTimer = 0;
 
   // ---- 上の表示（2行） ----
   const date = h('span', { className: 'date' });
@@ -48,8 +46,7 @@ export const officeScreen: ScreenFactory = (app) => {
   });
   const controls = h('div', { className: 'controls' }, [pauseBtn, ...speedBtns]);
   const setupHeading = h('span', { className: 'date', text: t('setup.heading') });
-  const countdownText = h('span', { className: 'countdown', attrs: { 'aria-live': 'polite' } });
-  const bar = h('div', { className: 'office-bar' }, [setupHeading, countdownText]);
+  const bar = h('div', { className: 'office-bar' }, [setupHeading]);
   const fund = h('span', { className: 'fund' });
   const ghost = h('span', { className: 'ghost' });
   const header = h('header', { className: 'office-head' }, [
@@ -86,7 +83,7 @@ export const officeScreen: ScreenFactory = (app) => {
   // ---- 下の帯：最初の配置では「運用開始」、運用中は折れ線 ----
   const chart = createChart(game.market.months, { self: '#1a1f2b', ghost: '#8a93a3', grid: '#e3e7ed' });
   const leftText = h('span', { className: 'setup-left' });
-  const startBox = h('div', { className: 'setup-start' }, [leftText, button(t('setup.start'), () => begin('button'), 'btn btn-primary btn-begin')]);
+  const startBox = h('div', { className: 'setup-start' }, [leftText, button(t('setup.start'), () => begin(), 'btn btn-primary btn-begin')]);
   const strip = h('div', { className: 'strip' }, [startBox]);
   const dock = h('div', { className: 'dock' });
 
@@ -116,7 +113,6 @@ export const officeScreen: ScreenFactory = (app) => {
     pauseBtn.textContent = userPaused ? t('hud.resume') : t('hud.pause');
     pauseBtn.setAttribute('aria-pressed', String(userPaused));
     for (const b of speedBtns) b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === clock.speed));
-    countdownText.textContent = t('setup.countdown', { sec: countdown });
     leftText.textContent = t('setup.left', { n: game.alloc.cash });
     floor.setRunning(game.started && !clock.paused && !game.finished);
   };
@@ -201,20 +197,9 @@ export const officeScreen: ScreenFactory = (app) => {
 
   const clock = new Clock(config.time.msPerMonth, tick);
 
-  // ---- 最初の配置（10秒） ----
-  const runCountdown = () => {
-    clearInterval(countdownTimer);
-    countdownTimer = window.setInterval(() => {
-      countdown--;
-      renderHud();
-      if (countdown <= 0) begin('countdown');
-    }, 1000);
-  };
-
-  /** 運用開始。from は計測で使う予定だったが、GA4 は入れない（オーナー 2026-11-28） */
-  const begin = (_from: 'countdown' | 'button') => {
+  /** 運用開始（「運用開始」を押したとき） */
+  const begin = () => {
     if (game.started) return;
-    clearInterval(countdownTimer);
     game.start();
     el.classList.remove('is-setup');
     bar.replaceChildren(dateBox, controls);
@@ -224,19 +209,15 @@ export const officeScreen: ScreenFactory = (app) => {
     clock.start();
   };
 
-  // 画面が裏に回ったら止める（設計書 5.1）。最初の配置ではカウントダウンを止め、戻ったら続きから
+  // 画面が裏に回ったら止める（設計書 5.1）
   const onVisibility = () => {
-    if (!game.started) {
-      if (document.hidden) clearInterval(countdownTimer);
-      else runCountdown();
-    } else if (document.hidden) setPaused(true);
+    if (game.started && document.hidden) setPaused(true);
   };
   document.addEventListener('visibilitychange', onVisibility);
 
   floor.month(seasonOf(0), officeLevel());
   syncClock();
   renderAll();
-  runCountdown();
 
   return {
     el,
@@ -245,7 +226,6 @@ export const officeScreen: ScreenFactory = (app) => {
       clock.stop();
       chart.dispose();
       floor.dispose();
-      clearInterval(countdownTimer);
       document.removeEventListener('visibilitychange', onVisibility);
     },
   };

@@ -44,7 +44,6 @@
   },
   "setup": {
     "heading": "最初の配置",
-    "countdown": "運用開始まで {sec}秒",
     "start": "運用開始",
     "left": "待機 {n}人"
   },
