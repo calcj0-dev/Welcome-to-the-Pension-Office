@@ -2,10 +2,11 @@
 // 画面は事務所の見取り図（四隅に4つの部屋、真ん中に待機の部屋。オーナー 2026-11-28）。
 // 流れ：最初の配置（「運用開始」を押すまで待つ。カウントダウンはなし：オーナー 2026-11-28）→ 運用。1か月ごとに起きたこと（決算 → 記者会見 → ニュース）を順に出し、その間は時間を止める
 
-import { config, gameRules, marketFor, pickScenario, teamColor } from '../../data';
+import { config, gameRules, marketFor, pickScenario, scenarioData, teamColor } from '../../data';
 import { Game, type Face, type GameEvent } from '../../core/game';
 import { fundText, popText } from '../../core/format';
 import { TEAMS, type Team } from '../../core/types';
+import { sfx } from '../../audio';
 import { Clock } from '../../game/clock';
 import { setLastPlay } from '../../game/lastResult';
 import { t } from '../../i18n';
@@ -15,6 +16,7 @@ import { finishCard, newsCard, pressScene, settlementCard } from '../modals/card
 import { openConfirm } from '../modal';
 import { createChart } from '../parts/chart';
 import { createFloor } from '../parts/floor';
+import { soundButton } from '../parts/soundButton';
 
 const WORKING_TEAMS = TEAMS.filter((x) => x !== 'cash');
 /** 20年おわりの区切りを出してから結果画面へ移るまで */
@@ -47,9 +49,11 @@ export const officeScreen: ScreenFactory = (app) => {
   });
   // タイトルへ戻る：最初の配置の間と一時停止中だけ出す。押したら確かめる（オーナー 2026-11-28）
   const titleBtn = button(t('nav.toTitle'), () => openConfirm(t('nav.confirm'), t('nav.yes'), t('nav.no'), () => app.go('title')), 'btn btn-small btn-title');
-  const controls = h('div', { className: 'controls' }, [pauseBtn, ...speedBtns, titleBtn]);
+  // 音のボタン：上の段に余裕がないので、タイトルへ戻ると同じく最初の配置の間と一時停止中だけ出す
+  const soundBtn = soundButton();
+  const controls = h('div', { className: 'controls' }, [pauseBtn, ...speedBtns]);
   const setupHeading = h('span', { className: 'date', text: t('setup.heading') });
-  const bar = h('div', { className: 'office-bar' }, [setupHeading, titleBtn]);
+  const bar = h('div', { className: 'office-bar' }, [setupHeading, h('div', { className: 'controls' }, [soundBtn, titleBtn])]);
   const fund = h('span', { className: 'fund' });
   const ghost = h('span', { className: 'ghost' });
   const header = h('header', { className: 'office-head' }, [
@@ -71,12 +75,14 @@ export const officeScreen: ScreenFactory = (app) => {
     minusLabel: t('hud.minus'),
     onPlus: (team) => {
       if (game.plus(team)) {
+        sfx('move');
         floor.move(team, 'plus');
         renderAll();
       }
     },
     onMinus: (team) => {
       if (game.minus(team)) {
+        sfx('move');
         floor.move(team, 'minus');
         renderAll();
       }
@@ -160,8 +166,11 @@ export const officeScreen: ScreenFactory = (app) => {
       if (!alive) return;
       if (e.kind === 'settlement') {
         dock.replaceChildren(settlementCard(e.year, e.pct, e.press));
+        // 増えた年は静か（settlementUp は null）。少し減った年も音なし（オーナー 2026-11-28）
+        if (e.pct >= 0) sfx('settlementUp');
         await wait(config.time.settlementMs);
         if (e.press && alive) {
+          sfx('press');
           const scene = pressScene();
           el.append(scene);
           await wait(config.time.pressConferenceMs);
@@ -171,12 +180,14 @@ export const officeScreen: ScreenFactory = (app) => {
       } else if (e.kind === 'news') {
         const r = config.reactions[e.news.type];
         if (r) floor.react(r.teams, r.kind, r.months);
+        sfx(scenarioData.eventTypes[e.news.type]?.kind === 'notice' ? 'newsNotice' : 'newsSudden');
         // 閉じる前に配置を変えてよい（設計書 1.3）
         await new Promise<void>((resolve) => dock.replaceChildren(newsCard(e.news, resolve)));
         dock.replaceChildren();
       } else if (e.kind === 'finish') {
         setLastPlay({ scenario, game });
         dock.replaceChildren(finishCard());
+        sfx('finish');
         await wait(FINISH_MS);
         if (alive) app.go('result');
         return;
@@ -192,6 +203,9 @@ export const officeScreen: ScreenFactory = (app) => {
 
   const tick = (): boolean => {
     const events = game.advance();
+    // 職員が稼いだ月は小さくチャリン（1か月に1回まとめて）
+    const [before, after] = game.history.slice(-2);
+    if (before !== undefined && after !== undefined && after > before) sfx('earn');
     floor.month(seasonOf(game.month - 1), officeLevel());
     showPops();
     renderAll();
@@ -207,7 +221,7 @@ export const officeScreen: ScreenFactory = (app) => {
     if (game.started) return;
     game.start();
     el.classList.remove('is-setup');
-    controls.append(titleBtn); // 最初の配置では上の段に出していたので、一時停止の隣へ戻す
+    controls.append(soundBtn, titleBtn); // 最初の配置では上の段に出していたので、一時停止の隣へ移す
     bar.replaceChildren(dateBox, controls);
     strip.remove();
     header.append(h('div', { className: 'head-chart' }, [chart.el]));

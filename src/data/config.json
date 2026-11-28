@@ -117,6 +117,10 @@
     "press": "shutter",
     "finish": "fanfare"
   },
+  "soundIcons": {
+    "on": "🔊",
+    "off": "🔇"
+  },
   "hashtag": "年金運用課へようこそ",
   "storageKey": "baka109.v1",
   "links": {

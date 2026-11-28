@@ -1527,13 +1527,23 @@ button {
 }
 
 /* ---- タイトルへ戻る（最初の配置の間と一時停止中だけ） ---- */
-.btn-title {
+.btn-title,
+.screen-office .btn-sound {
   display: none;
 }
 
 .is-setup .btn-title,
-.is-paused .btn-title {
+.is-paused .btn-title,
+.is-setup .btn-sound,
+.is-paused .btn-sound {
   display: inline-block;
+}
+
+.btn-sound {
+  min-width: 40px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
 }
 
 .is-paused .btn-speed {

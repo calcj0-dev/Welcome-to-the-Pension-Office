@@ -1,4 +1,6 @@
 import './style.css';
+import { initAnalytics } from './analytics';
+import { unlockAudio } from './audio';
 import { gameRules, marketFor } from './data';
 import { Game } from './core/game';
 import { setLastPlay } from './game/lastResult';
@@ -9,6 +11,10 @@ import { resultScreen } from './ui/screens/result';
 import { titleScreen } from './ui/screens/title';
 
 setLocale('ja');
+initAnalytics();
+
+// iOS などは、利用者が触るまで音を出せない。触るたびに再開を試す（軽い処理）
+for (const type of ['pointerdown', 'keydown'] as const) document.addEventListener(type, unlockAudio, { capture: true, passive: true });
 
 const root = document.querySelector<HTMLElement>('#app');
 if (root) {

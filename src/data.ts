@@ -26,7 +26,9 @@ export type Config = {
   ghost: Alloc;
   pressConference: { yearReturnAtMost: number };
   titles: TitleRule[];
-  sounds: Record<string, string | null>;
+  /** きっかけ → 音の名前（src/audio.ts の SOUNDS）。null なら鳴らさない */
+  sounds: Record<'earn' | 'move' | 'newsSudden' | 'newsNotice' | 'settlementUp' | 'press' | 'finish', string | null>;
+  soundIcons: { on: string; off: string };
   hashtag: string;
   storageKey: string;
   links: { portal: string; tameru: string; follow: string; vercelPrivacy: string; xIntent: string };

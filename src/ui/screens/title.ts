@@ -1,4 +1,4 @@
-// S1 タイトル（設計書 2）。時代は選ばない（オーナー 2026-11-28）。音のボタンは #7 で足す
+// S1 タイトル（設計書 2）。時代は選ばない（オーナー 2026-11-28）。右上にバージョンと音のボタン
 
 import { config } from '../../data';
 import { t } from '../../i18n';
@@ -6,11 +6,13 @@ import { APP_VERSION } from '../../version';
 import type { ScreenFactory } from '../app';
 import { button, externalLink, h, linkButton } from '../dom';
 import { openHow, openPrivacy } from '../modal';
+import { soundButton } from '../parts/soundButton';
 
 export const titleScreen: ScreenFactory = (app) => ({
   el: h('section', { className: 'screen screen-title' }, [
     h('div', { className: 'top-bar' }, [
       h('span', { className: 'version', text: t('title.version', { version: APP_VERSION }) }),
+      soundButton(),
     ]),
     h('h1', { className: 'title', text: t('meta.name') }),
     h('p', { className: 'tagline', text: t('meta.tagline') }),
