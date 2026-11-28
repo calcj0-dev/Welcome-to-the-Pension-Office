@@ -78,6 +78,7 @@ export const resultScreen: ScreenFactory = (app) => {
       h('p', { className: 'result-title-line', text: t(`titleLines.${r.title}` as 'titleLines.t_rookie') }),
     ]),
     button(t('result.retry'), () => app.go('office'), 'btn btn-primary btn-wide'),
+    button(t('nav.toTitle'), () => app.go('title'), 'btn btn-wide'),
     h('section', { className: 'result-apps' }, [
       h('p', { className: 'result-closing', text: t('result.closing') }),
       h('p', { className: 'result-tameru-body', text: t('result.tameruBody') }),

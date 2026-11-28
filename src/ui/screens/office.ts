@@ -12,6 +12,7 @@ import { t } from '../../i18n';
 import type { ScreenFactory } from '../app';
 import { button, h } from '../dom';
 import { newsCard, pressScene, settlementCard } from '../modals/cards';
+import { openConfirm } from '../modal';
 import { createChart } from '../parts/chart';
 import { createFloor } from '../parts/floor';
 
@@ -44,9 +45,11 @@ export const officeScreen: ScreenFactory = (app) => {
     b.dataset.speed = String(n);
     return b;
   });
-  const controls = h('div', { className: 'controls' }, [pauseBtn, ...speedBtns]);
+  // タイトルへ戻る：最初の配置の間と一時停止中だけ出す。押したら確かめる（オーナー 2026-11-28）
+  const titleBtn = button(t('nav.toTitle'), () => openConfirm(t('nav.confirm'), t('nav.yes'), t('nav.no'), () => app.go('title')), 'btn btn-small btn-title');
+  const controls = h('div', { className: 'controls' }, [pauseBtn, ...speedBtns, titleBtn]);
   const setupHeading = h('span', { className: 'date', text: t('setup.heading') });
-  const bar = h('div', { className: 'office-bar' }, [setupHeading]);
+  const bar = h('div', { className: 'office-bar' }, [setupHeading, titleBtn]);
   const fund = h('span', { className: 'fund' });
   const ghost = h('span', { className: 'ghost' });
   const header = h('header', { className: 'office-head' }, [
@@ -115,6 +118,7 @@ export const officeScreen: ScreenFactory = (app) => {
     for (const b of speedBtns) b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === clock.speed));
     leftText.textContent = t('setup.left', { n: game.alloc.cash });
     floor.setRunning(game.started && !clock.paused && !game.finished);
+    el.classList.toggle('is-paused', userPaused);
   };
 
   const renderAll = () => {
@@ -202,6 +206,7 @@ export const officeScreen: ScreenFactory = (app) => {
     if (game.started) return;
     game.start();
     el.classList.remove('is-setup');
+    controls.append(titleBtn); // 最初の配置では上の段に出していたので、一時停止の隣へ戻す
     bar.replaceChildren(dateBox, controls);
     strip.remove();
     header.append(h('div', { className: 'head-chart' }, [chart.el]));

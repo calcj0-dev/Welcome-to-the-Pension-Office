@@ -19,6 +19,23 @@ export function openModal(heading: string, body: (Node | string)[]): void {
   dialog.showModal();
 }
 
+/** はい・いいえで聞く。はいのときだけ onYes */
+export function openConfirm(text: string, yes: string, no: string, onYes: () => void): void {
+  const dialog = h('dialog', { className: 'modal modal-confirm' }, [
+    h('p', { className: 'modal-body', text }),
+    h('div', { className: 'confirm-actions' }, [
+      button(no, () => dialog.close(), 'btn btn-close'),
+      button(yes, () => {
+        dialog.close();
+        onYes();
+      }, 'btn btn-primary btn-close'),
+    ]),
+  ]);
+  dialog.addEventListener('close', () => dialog.remove());
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
 export function openHow(): void {
   openModal(t('title.how'), [h('p', { text: t('how.body') })]);
 }

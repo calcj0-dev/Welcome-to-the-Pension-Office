@@ -1451,3 +1451,27 @@ button {
     animation: none;
   }
 }
+
+/* ---- タイトルへ戻る（最初の配置の間と一時停止中だけ） ---- */
+.btn-title {
+  display: none;
+}
+
+.is-setup .btn-title,
+.is-paused .btn-title {
+  display: inline-block;
+}
+
+.is-paused .btn-speed {
+  display: none;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.modal-confirm .btn-close {
+  margin-left: 0;
+}
