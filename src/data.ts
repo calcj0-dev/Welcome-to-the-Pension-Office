@@ -31,7 +31,16 @@ export type Config = {
   hashtag: string;
   storageKey: string;
   links: { portal: string; tameru: string; follow: string; vercelPrivacy: string };
+  /** ニュースへの職員の反応（見た目だけ。オーナー 2026-11-28） */
+  reactions: Record<string, { teams: Team[]; kind: Reaction; months: number }>;
+  /** 年金の額で事務所が育つ（見た目だけ） */
+  officeGrowth: { atLeast: number; level: number }[];
+  /** 月（1月〜12月）ごとの季節。窓の外の色 */
+  seasons: Season[];
 };
+
+export type Reaction = 'run' | 'sweat' | 'money' | 'gift' | 'sulk' | 'jump';
+export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
 
 const MONTHS = 240;
 const PORTAL = 'https://app-lab-rust.vercel.app';
@@ -87,6 +96,12 @@ export function validateData(config: Config, scenarios: ScenariosJson, ja: Messa
     'titles: text for each, last is "else"',
   );
   need(config.links.portal.startsWith(PORTAL), 'links.portal: Ted App Lab');
+  need(
+    Object.keys(config.reactions).every((k) => !!scenarios.eventTypes[k]) &&
+      Object.keys(scenarios.eventTypes).every((k) => !!config.reactions[k]),
+    'reactions: one for each news type',
+  );
+  need(config.seasons.length === 12, 'seasons: 12 months');
   return errors;
 }
 

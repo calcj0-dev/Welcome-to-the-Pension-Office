@@ -1,8 +1,11 @@
 // 事務所の見取り図（オーナー 2026-11-28：カイロソフトの経営ゲームのような部屋）。
 // 四隅に4つの運用部屋、真ん中に待機の部屋。職員は机に座って働き、ときどき席を立って少し歩く。
-// 異動のときは、待機の部屋と運用部屋のあいだを歩いて移る。図形と絵文字の顔だけで描く
+// 異動のときは、待機の部屋と運用部屋のあいだを歩いて移る。図形と絵文字の顔だけで描く。
+// 見た目を良くする（オーナー 2026-11-28）：部屋の小物、机のパソコン、部屋の明るさと雨雲、窓の季節、
+// ニュースへの反応、年金の額で事務所が育つ。どれも見た目だけで、点数は変えない。絵文字の小物は style.css に置く
 
 import type { Face } from '../../core/game';
+import type { Reaction, Season } from '../../data';
 import { TEAMS, type Team } from '../../core/types';
 import { h } from '../dom';
 
@@ -72,23 +75,46 @@ export function createFloor(o: FloorOptions) {
     seats.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') showLine(team);
     });
+    // 部屋の小物（どれを出すかは style.css の部屋ごとの指定で決まる）
+    const decor = h('span', { className: 'decor', attrs: { 'aria-hidden': 'true' } }, [
+      h('span', { className: 'd d-monitor' }, [h('span', { className: 'd-arrow' })]),
+      h('span', { className: 'd d-clocks' }),
+      h('span', { className: 'd d-globe' }),
+      h('span', { className: 'd d-shelf' }),
+      h('span', { className: 'd d-plant' }),
+      h('span', { className: 'd d-plant-extra' }),
+    ]);
     const label = h('div', { className: 'room-label' }, [h('span', { className: 'room-name', text: o.name(team) }), count, pops]);
     const view: RoomView = { root: h('section', { className: `room room-${team}` }), count, seats, pops };
     view.root.style.setProperty('--team', o.color(team));
     if (team === 'cash') {
       view.root.className = 'room lobby room-cash';
-      view.root.append(label, seats, h('span', { className: 'sofa', attrs: { 'aria-hidden': 'true' } }));
+      view.root.append(
+        label,
+        seats,
+        h('span', { className: 'sofa', attrs: { 'aria-hidden': 'true' } }),
+        h('span', { className: 'zzz', attrs: { 'aria-hidden': 'true' } }),
+        decor,
+      );
     } else {
       view.root.classList.add(...POS[team].split(' '));
       view.minus = h('button', { className: 'btn btn-step btn-minus', text: o.minusLabel, attrs: { type: 'button' }, on: { click: () => o.onMinus(team) } });
       view.plus = h('button', { className: 'btn btn-step btn-plus', text: o.plusLabel, attrs: { type: 'button' }, on: { click: () => o.onPlus(team) } });
-      view.root.append(label, seats, h('div', { className: 'room-steps' }, [view.minus, view.plus]));
+      view.root.append(
+        h('span', { className: 'window', attrs: { 'aria-hidden': 'true' } }),
+        h('span', { className: 'cloud', attrs: { 'aria-hidden': 'true' } }),
+        decor,
+        label,
+        seats,
+        h('div', { className: 'room-steps' }, [view.minus, view.plus]),
+      );
     }
     return view;
   };
 
   for (const team of TEAMS) rooms[team] = makeRoom(team);
-  const el = h('div', { className: 'floor' }, [...ROOMS.map((t) => rooms[t].root), rooms.cash.root, walkers]);
+  const sign = h('span', { className: 'sign', attrs: { 'aria-hidden': 'true' } });
+  const el = h('div', { className: 'floor' }, [...ROOMS.map((t) => rooms[t].root), rooms.cash.root, sign, walkers]);
 
   // ---- 席と寝ている人 ----
   const seatEl = (team: Team): HTMLElement => {
@@ -100,7 +126,10 @@ export function createFloor(o: FloorOptions) {
       s.style.setProperty('--dx', `${(Math.random() < 0.5 ? -1 : 1) * (4 + Math.random() * 8)}px`);
       return s;
     }
-    return h('span', { className: 'seat' }, [person(o.color(team)), h('span', { className: 'desk', attrs: { 'aria-hidden': 'true' } })]);
+    return h('span', { className: 'seat' }, [
+      person(o.color(team)),
+      h('span', { className: 'desk', attrs: { 'aria-hidden': 'true' } }, [h('span', { className: 'pc' })]),
+    ]);
   };
 
   const sync = (team: Team, n: number) => {
@@ -138,6 +167,8 @@ export function createFloor(o: FloorOptions) {
     }, WALK_MS + 30);
   };
 
+  const reactions: Partial<Record<Team, { kind: Reaction; left: number }>> = {};
+
   // ---- ときどき席を立って少し歩く ----
   let running = false;
   const strollTimer = window.setInterval(() => {
@@ -166,6 +197,8 @@ export function createFloor(o: FloorOptions) {
         const face = o.faceChar(faceOf(team));
         for (const f of room.seats.querySelectorAll<HTMLElement>('.face')) f.textContent = face;
         room.seats.setAttribute('aria-label', `${o.name(team)} ${o.count(alloc[team])} ${face}`);
+        // 部屋の調子：明るさ・パソコンの色・モニターの矢印・雨雲
+        room.root.dataset.mood = faceOf(team);
         if (room.plus) room.plus.disabled = !canPlus(team);
         if (room.minus) room.minus.disabled = !canMinus(team);
       }
@@ -180,6 +213,27 @@ export function createFloor(o: FloorOptions) {
       pop.style.animationDuration = `${ms}ms`;
       pop.addEventListener('animationend', () => pop.remove());
       rooms[team].pops.append(pop);
+    },
+    /** ニュースへの反応を始める。months か月たつと消える */
+    react(teams: Team[], kind: Reaction, months: number) {
+      for (const team of teams) {
+        reactions[team] = { kind, left: months };
+        rooms[team].root.dataset.react = kind;
+      }
+    },
+    /** 1か月たった：反応の残りを減らし、季節と事務所の育ち具合を合わせる */
+    month(season: Season, level: number) {
+      for (const team of TEAMS) {
+        const r = reactions[team];
+        if (!r) continue;
+        r.left--;
+        if (r.left <= 0) {
+          delete reactions[team];
+          delete rooms[team].root.dataset.react;
+        }
+      }
+      el.dataset.season = season;
+      el.dataset.level = String(level);
     },
     setRunning(r: boolean) {
       running = r;

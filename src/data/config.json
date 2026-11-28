@@ -125,5 +125,81 @@
     "tameru": "https://tameru-lovat.vercel.app/?utm_source=bakage&utm_medium=game&utm_campaign=baka109",
     "follow": "https://x.com/shooojp19",
     "vercelPrivacy": "https://vercel.com/legal/privacy-policy"
-  }
+  },
+  "reactions": {
+    "recession": {
+      "teams": [
+        "domStock",
+        "forStock"
+      ],
+      "kind": "run",
+      "months": 4
+    },
+    "rateUp": {
+      "teams": [
+        "domBond",
+        "forBond"
+      ],
+      "kind": "sweat",
+      "months": 3
+    },
+    "inflation": {
+      "teams": [
+        "cash"
+      ],
+      "kind": "money",
+      "months": 3
+    },
+    "yenWeak": {
+      "teams": [
+        "forStock",
+        "forBond"
+      ],
+      "kind": "gift",
+      "months": 3
+    },
+    "yenStrong": {
+      "teams": [
+        "forStock",
+        "forBond"
+      ],
+      "kind": "sulk",
+      "months": 3
+    },
+    "boom": {
+      "teams": [
+        "domStock"
+      ],
+      "kind": "jump",
+      "months": 4
+    }
+  },
+  "officeGrowth": [
+    {
+      "atLeast": 150000000000000,
+      "level": 1
+    },
+    {
+      "atLeast": 200000000000000,
+      "level": 2
+    },
+    {
+      "atLeast": 300000000000000,
+      "level": 3
+    }
+  ],
+  "seasons": [
+    "winter",
+    "winter",
+    "spring",
+    "spring",
+    "spring",
+    "summer",
+    "summer",
+    "summer",
+    "autumn",
+    "autumn",
+    "autumn",
+    "winter"
+  ]
 }

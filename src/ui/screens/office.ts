@@ -36,6 +36,10 @@ export const officeScreen: ScreenFactory = (app) => {
 
   // ---- 上の表示（2行） ----
   const date = h('span', { className: 'date' });
+  // めくれる小さなカレンダー（見た目だけ）
+  const calNum = h('span', { className: 'cal-num' });
+  const cal = h('span', { className: 'cal', attrs: { 'aria-hidden': 'true' } }, [h('span', { className: 'cal-top' }), calNum]);
+  const dateBox = h('span', { className: 'date-box' }, [cal, date]);
   const pauseBtn = button('', () => setPaused(!userPaused), 'btn btn-small btn-pause');
   const speedBtns = config.time.speeds.map((n) => {
     const b = button(t('hud.speed', { n }), () => setSpeed(n), 'btn btn-small btn-speed');
@@ -100,6 +104,13 @@ export const officeScreen: ScreenFactory = (app) => {
     // 最後に働いた月（決算・ニュースの月と合わせる）
     const m = Math.max(0, game.month - 1);
     date.textContent = t('hud.date', { year: Math.floor(m / 12) + 1, month: (m % 12) + 1 });
+    const calText = String((m % 12) + 1);
+    if (calNum.textContent !== calText) {
+      calNum.textContent = calText;
+      cal.classList.remove('flip');
+      void cal.offsetWidth;
+      cal.classList.add('flip');
+    }
     fund.textContent = t('hud.fund', { amount: money(game.fund) });
     ghost.textContent = t('hud.ghost', { amount: money(game.ghost) });
     pauseBtn.textContent = userPaused ? t('hud.resume') : t('hud.pause');
@@ -158,6 +169,8 @@ export const officeScreen: ScreenFactory = (app) => {
         }
         dock.replaceChildren();
       } else if (e.kind === 'news') {
+        const r = config.reactions[e.news.type];
+        if (r) floor.react(r.teams, r.kind, r.months);
         // 閉じる前に配置を変えてよい（設計書 1.3）
         await new Promise<void>((resolve) => dock.replaceChildren(newsCard(e.news, resolve)));
         dock.replaceChildren();
@@ -172,8 +185,13 @@ export const officeScreen: ScreenFactory = (app) => {
     if (alive) syncClock();
   };
 
+  /** 季節と事務所の育ち具合（見た目だけ） */
+  const officeLevel = () => config.officeGrowth.reduce((lv, g) => (game.fund >= g.atLeast ? Math.max(lv, g.level) : lv), 0);
+  const seasonOf = (m: number) => config.seasons[m % 12] ?? 'spring';
+
   const tick = (): boolean => {
     const events = game.advance();
+    floor.month(seasonOf(game.month - 1), officeLevel());
     showPops();
     renderAll();
     chart.update(game.history, game.ghostHistory);
@@ -199,7 +217,7 @@ export const officeScreen: ScreenFactory = (app) => {
     clearInterval(countdownTimer);
     game.start();
     el.classList.remove('is-setup');
-    bar.replaceChildren(date, controls);
+    bar.replaceChildren(dateBox, controls);
     strip.replaceChildren(chart.el);
     chart.update(game.history, game.ghostHistory);
     syncClock();
@@ -215,6 +233,7 @@ export const officeScreen: ScreenFactory = (app) => {
   };
   document.addEventListener('visibilitychange', onVisibility);
 
+  floor.month(seasonOf(0), officeLevel());
   syncClock();
   renderAll();
   runCountdown();

@@ -515,7 +515,7 @@ button {
   }
   100% {
     opacity: 0;
-    transform: translateY(-18px);
+    transform: translateY(-12px);
   }
 }
 
@@ -1016,5 +1016,436 @@ button {
 
   .face {
     font-size: 14px;
+  }
+}
+
+/* ==== 見た目を良くする（オーナー 2026-11-28）。どれも見た目だけ ==== */
+
+/* ---- 1. 部屋の小物：壁（部屋のふち）に掛ける。窓の隣（外側）に置き、内側はポンポンと雨雲に空ける ---- */
+.room {
+  z-index: 0;
+}
+
+.decor {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+}
+
+.room.pos-top .decor {
+  top: -9px;
+}
+
+.room.pos-bottom .decor {
+  bottom: -9px;
+}
+
+.room.pos-left .decor {
+  left: 56px;
+}
+
+.room.pos-right .decor {
+  right: 56px;
+  flex-direction: row-reverse;
+}
+
+.d {
+  display: none;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.room-domStock .d-monitor,
+.room-forStock .d-monitor,
+.room-forStock .d-clocks,
+.room-domBond .d-shelf,
+.room-forBond .d-shelf,
+.room-forBond .d-globe,
+.lobby .d-plant {
+  display: inline-flex;
+}
+
+.d-monitor {
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 15px;
+  border-radius: 3px;
+  background: #1f2633;
+  border: 2px solid #4a5568;
+}
+
+.d-arrow::before {
+  content: "\2015";
+  font-size: 10px;
+  font-weight: 900;
+  color: #9fb3c8;
+}
+
+.room[data-mood="up"] .d-arrow::before {
+  content: "\25B2";
+  color: #3ccf7a;
+}
+
+.room[data-mood="down"] .d-arrow::before {
+  content: "\25BC";
+  color: #ff6b5b;
+}
+
+.d-clocks::before {
+  content: "\1F558\1F552";
+  letter-spacing: -2px;
+}
+
+.d-globe::before {
+  content: "\1F310";
+}
+
+.d-shelf {
+  width: 20px;
+  height: 15px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(to bottom, #8a6d4b 0 2px, #e7dcc8 2px 7px);
+  border: 2px solid #8a6d4b;
+}
+
+.d-plant::before,
+.d-plant-extra::before {
+  content: "\1FAB4";
+}
+
+.lobby .decor {
+  top: 4px;
+  right: 6px;
+}
+
+/* 待機の部屋の「Zzz」 */
+.zzz {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  z-index: 2;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.zzz::before {
+  content: "\1F4A4";
+}
+
+.running .zzz {
+  animation: zzz 2.6s ease-in-out infinite;
+}
+
+@keyframes zzz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px) scale(0.8);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, -6px) scale(1.1);
+  }
+}
+
+/* ---- 2. 机のパソコン：部屋の調子で光る色が変わる ---- */
+.pc {
+  position: absolute;
+  left: 50%;
+  bottom: 7px;
+  width: 9px;
+  height: 6px;
+  margin-left: -4.5px;
+  border-radius: 1px;
+  background: #9fb3c8;
+  box-shadow: 0 0 0 1px #4a5568;
+}
+
+.room[data-mood="up"] .pc {
+  background: #3ccf7a;
+}
+
+.room[data-mood="down"] .pc {
+  background: #ff6b5b;
+}
+
+.running .pc {
+  animation: flicker 1.1s steps(2) infinite;
+}
+
+.running .seat:nth-child(2n) .pc {
+  animation-delay: -0.5s;
+}
+
+@keyframes flicker {
+  50% {
+    filter: brightness(1.35);
+  }
+}
+
+/* ---- 3. 部屋の調子：好調はほんのり明るく、不調は少し暗くして雨雲 ---- */
+.room::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 7px;
+  transition: background 0.4s;
+  pointer-events: none;
+}
+
+.room[data-mood="up"]::before {
+  background: rgb(255 255 255 / 45%);
+}
+
+.room[data-mood="down"]::before {
+  background: rgb(40 45 60 / 9%);
+}
+
+.cloud {
+  position: absolute;
+  z-index: 2;
+  font-size: 15px;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+.room.pos-top .cloud {
+  top: -10px;
+}
+
+.room.pos-bottom .cloud {
+  bottom: -10px;
+}
+
+.room.pos-left .cloud {
+  right: 12px;
+}
+
+.room.pos-right .cloud {
+  left: 12px;
+}
+
+.cloud::before {
+  content: "\1F327\FE0F";
+}
+
+.room[data-mood="down"] .cloud {
+  opacity: 0.95;
+}
+
+.running .room[data-mood="down"] .cloud {
+  animation: drift 3s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(8px);
+  }
+}
+
+/* ---- 4. 時間：窓の外が季節で変わる。めくれるカレンダー ---- */
+.floor {
+  --sky: #ffd1e0;
+}
+
+.floor[data-season="summer"] {
+  --sky: #8fd3ff;
+}
+
+.floor[data-season="autumn"] {
+  --sky: #f5b26b;
+}
+
+.floor[data-season="winter"] {
+  --sky: #eef4ff;
+}
+
+.window {
+  position: absolute;
+  z-index: 2;
+  width: 34px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--sky);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #c9bfae;
+  transition: background 0.8s;
+  pointer-events: none;
+}
+
+.room.pos-top .window {
+  top: -8px;
+}
+
+.room.pos-bottom .window {
+  bottom: -8px;
+}
+
+.room.pos-left .window {
+  left: 14px;
+}
+
+.room.pos-right .window {
+  right: 14px;
+}
+
+.date-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal {
+  display: inline-flex;
+  flex-direction: column;
+  width: 20px;
+  height: 22px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px #c9cfd9;
+  text-align: center;
+}
+
+.cal-top {
+  height: 6px;
+  background: #e5534b;
+}
+
+.cal-num {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 16px;
+}
+
+.cal.flip {
+  animation: flip 0.35s ease-out;
+}
+
+@keyframes flip {
+  from {
+    transform: perspective(60px) rotateX(-80deg);
+  }
+}
+
+/* ---- 5. ニュースへの反応 ---- */
+.person::after {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.room[data-react="run"] .person::after,
+.room[data-react="sweat"] .person::after {
+  content: "\1F4A6";
+}
+
+.room[data-react="money"] .person::after {
+  content: "\1F4B8";
+}
+
+.room[data-react="gift"] .person::after {
+  content: "\1F381";
+}
+
+.room[data-react="run"] .seat .person {
+  animation: run 0.45s ease-in-out infinite alternate;
+}
+
+.room[data-react="run"] .seat:nth-child(2n) .person {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes run {
+  from {
+    transform: translate(-7px, -3px);
+  }
+  to {
+    transform: translate(7px, -3px);
+  }
+}
+
+/* ふて寝：机に突っ伏す */
+.room[data-react="sulk"] .seat .person {
+  animation: none;
+  transform: translateY(9px) rotate(-75deg);
+}
+
+.room[data-react="jump"] .seat .person {
+  animation: jump 0.5s ease-out infinite alternate;
+}
+
+@keyframes jump {
+  to {
+    transform: translateY(-9px);
+  }
+}
+
+/* ---- 6. 事務所が育つ：植物が増える（1）・じゅうたん（2）・金の看板（3） ---- */
+.floor[data-level="1"] .room:not(.lobby) .d-plant-extra,
+.floor[data-level="2"] .room:not(.lobby) .d-plant-extra,
+.floor[data-level="3"] .room:not(.lobby) .d-plant-extra {
+  display: inline-flex;
+}
+
+.room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 7px;
+  opacity: 0;
+  transition: opacity 0.8s;
+  pointer-events: none;
+  background: repeating-linear-gradient(45deg, rgb(160 60 60 / 10%) 0 6px, transparent 6px 12px);
+}
+
+.floor[data-level="2"] .room::after,
+.floor[data-level="3"] .room::after {
+  opacity: 1;
+}
+
+.sign {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - var(--lobby-h) / 2 - 16px);
+  z-index: 4;
+  display: none;
+  padding: 0 10px;
+  border-radius: 6px;
+  transform: translateX(-50%);
+  background: linear-gradient(#ffe27a, #e0a800);
+  box-shadow: 0 0 0 2px #fff, 0 2px 6px rgb(0 0 0 / 20%);
+  font-size: 12px;
+  line-height: 18px;
+  pointer-events: none;
+}
+
+.sign::before {
+  content: "\2B50\2B50\2B50";
+}
+
+.floor[data-level="3"] .sign {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running .pc,
+  .running .zzz,
+  .running .room[data-mood="down"] .cloud,
+  .room[data-react="run"] .seat .person,
+  .room[data-react="jump"] .seat .person,
+  .cal.flip {
+    animation: none;
   }
 }
