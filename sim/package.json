@@ -1,0 +1,8 @@
+{
+  "name": "baka109-sim",
+  "private": true,
+  "type": "module",
+  "description": "年金運用課へようこそ：値動きとシナリオの参照実装、自動で遊ばせる試作、データの確かめ",
+  "scripts": { "build-data": "node build_data.mjs", "validate": "node validate.mjs > validate_result.md" },
+  "dependencies": { "seedrandom": "3.0.5" }
+}
